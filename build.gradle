@@ -10,11 +10,17 @@ repositories {
 }
 
 dependencies {
-    testImplementation(platform("org.junit:junit-bom:5.10.0"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    // 1. Mengunduh Appium Java Client versi terbaru
+    implementation 'io.appium:java-client:10.0.0'
+
+    // 2. Mengunduh Selenium (Wajib versi >= 4.35.0 agar kompatibel dengan Appium 10.x)
+    implementation 'org.seleniumhq.selenium:selenium-java:4.35.0'
+
+    // PERBAIKAN UTAMA: Mengganti JUnit menjadi TestNG agar kode pengujian terbaca
+    testImplementation 'org.testng:testng:7.10.2'
 }
 
 tasks.test {
-    useJUnitPlatform()
+    // PERBAIKAN KEDUA: Memerintahkan Gradle untuk menggunakan TestNG runner
+    useTestNG()
 }

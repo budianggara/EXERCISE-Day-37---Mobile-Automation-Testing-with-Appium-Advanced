@@ -1,0 +1,26 @@
+name: Run Android Tests on Remote Appium Server
+
+on:
+  push:
+    branches:
+      - master
+
+env:
+  JAVA_VERSION: '17'
+  GRADLE_OPTS: -Dorg.gradle.daemon=false -Dorg.gradle.workers.max=2
+
+jobs:
+  test:
+    # 1. PERBAIKAN: Ubah sesuai label runner Windows Anda (bisa 'windows' atau 'self-hosted')
+    runs-on: windows
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run tests
+        # 2. PERBAIKAN: Disesuaikan dengan perintah Command Line / PowerShell di Windows
+        run: |
+          .\gradlew test
